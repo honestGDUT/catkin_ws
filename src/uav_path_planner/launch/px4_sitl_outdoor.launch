@@ -1,0 +1,86 @@
+<launch>
+    <!-- MAVROS + PX4 SITL + Gazebo: P450 airframe, iris_0 ROS namespace -->
+    <arg name="est" default="ekf2"/>
+    <arg name="world" default="$(find gazebo_ros)/worlds/empty.world"/>
+    <arg name="gui" default="true"/>
+    <arg name="debug" default="false"/>
+    <arg name="verbose" default="false"/>
+    <arg name="paused" default="false"/>
+
+    <!-- Gazebo paths for D435i model and realsense plugin (must be before Gazebo starts) -->
+    <env name="GAZEBO_PLUGIN_PATH" value="/home/hzh/github/Prometheus/devel/lib:/home/hzh/PX4_Firmware/build/px4_sitl_default/build_gazebo-classic"/>
+    <env name="GAZEBO_MODEL_PATH" value="/home/hzh/PX4_Firmware/Tools/sitl_gazebo/models:/home/hzh/github/Prometheus/Simulator/gazebo_simulator/gazebo_models/sensor_models"/>
+
+    <!-- Gazebo sim -->
+    <include file="$(find gazebo_ros)/launch/empty_world.launch">
+        <arg name="gui" value="$(arg gui)"/>
+        <arg name="world_name" value="$(arg world)"/>
+        <arg name="debug" value="$(arg debug)"/>
+        <arg name="verbose" value="$(arg verbose)"/>
+        <arg name="paused" value="$(arg paused)"/>
+    </include>
+
+    <arg name="obstaclestopper" default="false"/>
+    <arg name="enable_ugv" default="false"/>
+    <group ns="ugv_0">
+        <param name="robot_description"
+               command="$(find xacro)/xacro '$(find catvehicle)/urdf/catvehicle1-3.xacro' roboname:='ugv_0'" if="$(arg enable_ugv)"/>
+        <include file="$(find catvehicle)/launch/catvehicle.launch" if="$(arg enable_ugv)">
+            <arg name="robot_name" value="ugv_0"/>
+            <arg name="init_pose" value="-x 6 -y 0 -z 0 -R 0 -P 0 -Y 0"/>
+            <arg name="config_file" value="catvehicle_control.yaml"/>
+            <arg name="obstaclestopper" value="$(arg obstaclestopper)"/>
+        </include>
+    </group>
+
+    <!-- iris_0 namespace, P450 airframe + P450 SDF body -->
+    <group ns="iris_0">
+        <!-- PX4 SITL: use p450 airframe (4016_p450), Gazebo model is p450_D435i with camera -->
+        <env name="PX4_SIM_MODEL" value="gazebo-classic_p450"/>
+        <env name="PX4_ESTIMATOR" value="$(arg est)"/>
+        <param name="robotNamespace" value="iris_0"/>
+
+        <!-- Use p450_D435i SDF (includes D435i depth camera + Gazebo plugin) -->
+        <arg name="sdf_cmd" default="xmlstarlet ed
+            -d '//plugin[@name=&quot;mavlink_interface&quot;]/mavlink_tcp_port'
+            -s '//plugin[@name=&quot;mavlink_interface&quot;]' -t elem -n mavlink_tcp_port -v 4560
+            $(find uav_path_planner)/models/p450_D435i_iris0.sdf"/>
+        <param command="$(arg sdf_cmd)" name="model_description"/>
+
+        <!-- PX4 SITL process -->
+        <node name="sitl_0" pkg="px4" type="px4" output="screen"
+            args="$(find px4)/build/px4_sitl_default/etc -s etc/init.d-posix/rcS -i 0 -w sitl_p450_0 -d"/>
+
+        <!-- Spawn iris_0 in Gazebo using P450 D435i SDF (iris_0 namespace) -->
+        <node name="iris_0_spawn" output="screen" pkg="gazebo_ros" type="spawn_model"
+            args="-sdf -param model_description -model iris_0 -x 0 -y 0 -z 0 -R 0 -P 0 -Y 0"/>
+
+        <!-- MAVROS (outside iris_0 namespace so TF frames are global) -->
+        <arg name="fcu_url" default="udp://:14540@localhost:14580"/>
+        <include file="$(find mavros)/launch/px4.launch">
+            <arg name="fcu_url" value="$(arg fcu_url)"/>
+            <arg name="gcs_url" value=""/>
+            <arg name="tgt_system" value="1"/>
+            <arg name="tgt_component" value="1"/>
+            <arg name="config_yaml" value="$(find mavros)/launch/px4_config_iris_0.yaml"/>
+        </include>
+    </group>
+
+
+
+    <!-- TF: FLU to FRD conversion -->
+    <node pkg="tf" type="static_transform_publisher" name="base_link_to_frd"
+        args="0 0 0 3.14159 0 0 iris_0/base_link iris_0/base_link_frd 10"/>
+
+    <!-- TF: D435i camera link + depth frame on P450 base_link
+         Camera mounted at (0.095, 0, 0.12), pitched 20deg (0.35 rad) down
+         The realsense Gazebo plugin publishes pointclouds with frame_id = d435i_link -->
+    <node pkg="tf" type="static_transform_publisher" name="tf_d435i_mount"
+        args="0.095 0 0.12 0 0 -1.92 iris_0/base_link iris_0/d435i_link 100"/>
+
+    <!-- TF: D435i infrared optical frame offsets -->
+    <node pkg="tf" type="static_transform_publisher" name="tf_d435i_ired1"
+        args="0 0.03 0.12 0 0 0 /iris_0/camera_link /iris_0/camera_ired1_frame 100"/>
+    <node pkg="tf" type="static_transform_publisher" name="tf_d435i_ired2"
+        args="0 -0.03 0.12 0 0 0 /iris_0/camera_link /iris_0/camera_ired2_frame 100"/>
+</launch>

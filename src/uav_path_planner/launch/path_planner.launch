@@ -1,0 +1,7 @@
+<launch>
+  <arg name="config_file" default="$(find uav_path_planner)/config/planner_params.yaml"/>
+
+  <node pkg="uav_path_planner" type="planner_node" name="uav_path_planner" output="screen">
+    <rosparam command="load" file="$(arg config_file)"/>
+  </node>
+</launch>

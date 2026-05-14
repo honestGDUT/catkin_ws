@@ -1,0 +1,52 @@
+<launch>
+  <!-- Namespace for vehicle (e.g., iris_0) -->
+  <arg name="ns" default="iris_0"/>
+  <!-- Joystick topic -->
+  <arg name="joy_topic" default="/joy"/>
+  <!-- Target RCIn topic (default relative path; ns applied in value) -->
+  <arg name="rcin_topic" default="mavros/rc/in"/>
+
+  <!-- Start joystick driver -->
+  <node pkg="joy" type="joy_node" name="joy_node" output="screen">
+    <param name="deadzone" value="0.05"/>
+    <param name="autorepeat_rate" value="30"/>
+  </node>
+
+  <!-- Map Joy to MAVROS RCIn -->
+  <node pkg="px4ctrl" type="joy_to_rcin.py" name="joy_to_rcin" output="screen">
+    <param name="topic_joy" value="$(arg joy_topic)"/>
+    <param name="topic_rcin" value="/$(arg ns)/$(arg rcin_topic)"/>
+    <!-- Example axis mapping; adjust indices to your joystick layout -->
+    <rosparam param="axis_map">
+      roll: 0
+      pitch: 1
+      throttle: 2
+      yaw: 3
+    </rosparam>
+    <rosparam param="axis_invert">
+      roll: false
+      pitch: true
+      throttle: false
+      yaw: false
+    </rosparam>
+    <rosparam param="buttons_map">
+      "5": 0
+      "6": 1
+      "7": 2
+      "8": 3
+    </rosparam>
+    <!-- Map tri-state switches on axes[4..7] to RC channels 5..8 -->
+    <rosparam param="aux_axes">
+      "5": 4
+      "6": 5
+      "7": 6
+      "8": 7
+    </rosparam>
+    <param name="pwm_min" value="1000"/>
+    <param name="pwm_max" value="2000"/>
+    <param name="pwm_center" value="1500"/>
+    <param name="deadzone" value="0.05"/>
+    <param name="rssi" value="100"/>
+  </node>
+
+</launch>

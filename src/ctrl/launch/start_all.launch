@@ -1,0 +1,56 @@
+<launch>
+  <!--
+    px4ctrl 仿真全流程一键启动
+    启动顺序:
+      1. px4_sitl_outdoor.launch   (Gazebo + PX4 SITL + MAVROS)
+      2. joy_rcin.launch           (手柄 → RC)
+      3. multirotor_communication  (XTDrone 通信桥)
+      4. get_local_pose            (Gazebo 真值 → MAVROS vision)
+      5. px4ctrl_standalone.launch (px4ctrl 控制器)
+
+    用法:
+      roslaunch px4ctrl start_all.launch
+      roslaunch px4ctrl start_all.launch use_joy:=false   (无遥控器)
+  -->
+
+  <arg name="use_joy" default="true"/>
+
+  <!-- ============================================================ -->
+  <!-- 1. Gazebo + PX4 SITL + MAVROS                                -->
+  <!-- ============================================================ -->
+  <include file="$(find ctrl)/launch/px4_sitl_outdoor.launch"/>
+
+  <include file ="$(find planning)/launch/move_ugv_curve.launch" />
+
+  <!-- ============================================================ -->
+  <!-- 2. 手柄 Joy → RCIn 转换 (可选)                                -->
+  <!-- ============================================================ -->
+  <include file="$(find px4ctrl)/launch/joy_rcin.launch" if="$(arg use_joy)"/>
+
+  <!-- ============================================================ -->
+  <!-- 3. XTDrone multirotor_communication (iris 0)                  -->
+  <!--    延迟 5 秒等待 PX4+MAVROS 完全就绪                           -->
+  <!-- ============================================================ -->
+  <node pkg="px4ctrl" type="multirotor_communication.py" name="multirotor_comm"
+        output="screen" launch-prefix="bash -c 'sleep 5; exec $0 $@' "
+        args="iris 0"/>
+
+  <!-- ============================================================ -->
+  <!-- 4. Gazebo 真值位姿 → MAVROS vision (iris, 1 架)               -->
+  <!--    延迟 5 秒等待 Gazebo 模型生成完毕                           -->
+  <!-- ============================================================ -->
+  <node pkg="px4ctrl" type="get_local_pose.py" name="get_local_pose"
+        output="screen" launch-prefix="bash -c 'sleep 5; exec $0 $@' "
+        args="iris 1"/>
+
+  <!-- ============================================================ -->
+  <!-- 5. px4ctrl 控制器                                             -->
+  <!--    延迟 12 秒等待位姿数据流通                                   -->
+  <!-- ============================================================ -->
+  
+  
+  <include file="$(find ctrl)/launch/ctrl_md.launch">
+  </include>
+ 
+
+</launch>

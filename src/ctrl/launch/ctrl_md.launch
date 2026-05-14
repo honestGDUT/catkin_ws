@@ -1,0 +1,11 @@
+<launch>
+	<arg name="uavname" default="fpv" />
+
+	<node pkg="ctrl" type="Ctrl_node" name="ctrl" output="screen">
+        <remap from="~odom" to="/iris_0/mavros/local_position/odom" />
+		<remap from="~cmd" to="/traj_server/position_command" />
+		<remap from="~imu" to="/iris_0/mavros/imu/data" />
+        <rosparam command="load" file="$(find ctrl)/config/ctrl_param_$(arg uavname).yaml" />
+	</node>
+ 
+</launch>

@@ -1,0 +1,27 @@
+[submodule "src/Fast-Perching"]
+	path = src/Fast-Perching
+	url = https://github.com/ZJU-FAST-Lab/Fast-Perching.git
+[submodule "src/apriltag_ros"]
+	path = src/apriltag_ros
+	url = https://github.com/AprilRobotics/apriltag_ros.git
+[submodule "src/ar_track_alvar"]
+	path = src/ar_track_alvar
+	url = https://github.com/machinekoder/ar_track_alvar.git
+[submodule "src/aruco_ros"]
+	path = src/aruco_ros
+	url = https://github.com/pal-robotics/aruco_ros.git
+[submodule "src/mavros_apriltag_tracking"]
+	path = src/mavros_apriltag_tracking
+	url = https://github.com/mzahana/mavros_apriltag_tracking.git
+[submodule "src/px4ctrl"]
+	path = src/px4ctrl
+	url = https://github.com/aphasiayc/px4ctrl.git
+[submodule "src/uav_planner"]
+	path = src/uav_planner
+	url = https://github.com/honestGDUT/uav_planner.git
+[submodule "src/wpb_home"]
+	path = src/wpb_home
+	url = https://github.com/6-robot/wpb_home.git
+[submodule "src/wpr_simulation"]
+	path = src/wpr_simulation
+	url = https://github.com/6-robot/wpr_simulation.git

@@ -1,0 +1,508 @@
+<?xml version="1.0" ?>
+<sdf version="1.5">
+  <world name="default">
+    <physics type="ode">
+      <gravity>0 0 -9.8066</gravity>
+      <ode>
+        <solver>
+          <type>quick</type>
+          <iters>10</iters>
+          <sor>1.3</sor>
+          <use_dynamic_moi_rescaling>0</use_dynamic_moi_rescaling>
+        </solver>
+        <constraints>
+          <cfm>0.0</cfm>
+          <erp>0.2</erp>
+          <contact_max_correcting_vel>100</contact_max_correcting_vel>
+          <contact_surface_layer>0.001</contact_surface_layer>
+        </constraints>
+      </ode>
+      <max_step_size>0.004</max_step_size>
+      <real_time_factor>1.0</real_time_factor>
+      <real_time_update_rate>250</real_time_update_rate>
+      <magnetic_field>6.0e-6 2.3e-5 -4.2e-5</magnetic_field>
+    </physics>
+
+    <gui fullscreen="0">
+      <camera name="user_camera">
+        <pose>0 0 25 0 1.57 0</pose>
+        <view_controller>orbit</view_controller>
+      </camera>
+    </gui>
+
+    <light type="directional" name="sun">
+      <cast_shadows>false</cast_shadows>
+      <pose>0 0 100 0 0 0</pose>
+      <diffuse>0.8 0.8 0.8 1</diffuse>
+      <specular>0.9 0.9 0.9 1</specular>
+      <attenuation>
+        <range>1000</range>
+        <constant>0.9</constant>
+        <linear>0.01</linear>
+        <quadratic>0.001</quadratic>
+      </attenuation>
+      <direction>0.2 0.2 -0.9</direction>
+    </light>
+
+    <!-- Ground plane -->
+    <include>
+      <uri>model://ground_plane</uri>
+    </include>
+
+    <!-- ============================================ -->
+    <!-- Obstacle Cluster 1: Central cylinder forest  -->
+    <!-- ============================================ -->
+
+    <!-- Tall thin cylinders - require altitude change -->
+    <model name="pillar_01">
+      <static>true</static>
+      <pose>3.0 0.0 2.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.2</radius><length>5.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.2</radius><length>5.0</length></cylinder></geometry>
+          <material><ambient>1.0 0.4 0.4 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="pillar_02">
+      <static>true</static>
+      <pose>5.0 0.0 3.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.2</radius><length>6.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.2</radius><length>6.0</length></cylinder></geometry>
+          <material><ambient>1.0 0.4 0.4 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="pillar_03">
+      <static>true</static>
+      <pose>7.0 0.0 3.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.2</radius><length>7.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.2</radius><length>7.0</length></cylinder></geometry>
+          <material><ambient>1.0 0.4 0.4 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="pillar_04">
+      <static>true</static>
+      <pose>4.0 2.0 2.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.2</radius><length>5.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.2</radius><length>5.0</length></cylinder></geometry>
+          <material><ambient>1.0 0.4 0.4 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="pillar_05">
+      <static>true</static>
+      <pose>4.0 -2.0 2.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.2</radius><length>5.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.2</radius><length>5.0</length></cylinder></geometry>
+          <material><ambient>1.0 0.4 0.4 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="pillar_06">
+      <static>true</static>
+      <pose>6.0 2.5 3.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.2</radius><length>6.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.2</radius><length>6.0</length></cylinder></geometry>
+          <material><ambient>1.0 0.4 0.4 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="pillar_07">
+      <static>true</static>
+      <pose>6.0 -2.5 3.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.2</radius><length>6.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.2</radius><length>6.0</length></cylinder></geometry>
+          <material><ambient>1.0 0.4 0.4 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ============================================ -->
+    <!-- Obstacle Cluster 2: Large wide obstacles      -->
+    <!-- ============================================ -->
+
+    <model name="wide_pillar_01">
+      <static>true</static>
+      <pose>-3.0 0.0 2.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.6</radius><length>4.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.6</radius><length>4.0</length></cylinder></geometry>
+          <material><ambient>0.4 0.4 1.0 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wide_pillar_02">
+      <static>true</static>
+      <pose>-5.0 3.0 2.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.6</radius><length>5.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.6</radius><length>5.0</length></cylinder></geometry>
+          <material><ambient>0.4 0.4 1.0 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wide_pillar_03">
+      <static>true</static>
+      <pose>-5.0 -3.0 2.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.6</radius><length>5.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.6</radius><length>5.0</length></cylinder></geometry>
+          <material><ambient>0.4 0.4 1.0 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wide_pillar_04">
+      <static>true</static>
+      <pose>8.0 3.0 2.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.6</radius><length>4.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.6</radius><length>4.0</length></cylinder></geometry>
+          <material><ambient>0.4 0.4 1.0 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wide_pillar_05">
+      <static>true</static>
+      <pose>8.0 -3.0 2.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.6</radius><length>4.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.6</radius><length>4.0</length></cylinder></geometry>
+          <material><ambient>0.4 0.4 1.0 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="wide_pillar_06">
+      <static>true</static>
+      <pose>10.0 0.0 3.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.6</radius><length>6.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.6</radius><length>6.0</length></cylinder></geometry>
+          <material><ambient>0.4 0.4 1.0 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ============================================ -->
+    <!-- Obstacle Cluster 3: Box-shaped buildings      -->
+    <!-- ============================================ -->
+
+    <model name="building_01">
+      <static>true</static>
+      <pose>0.0 5.0 2.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>2.0 2.0 4.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>2.0 2.0 4.0</size></box></geometry>
+          <material><ambient>0.3 0.8 0.3 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="building_02">
+      <static>true</static>
+      <pose>-2.0 -5.0 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>3.0 2.0 3.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>3.0 2.0 3.0</size></box></geometry>
+          <material><ambient>0.3 0.8 0.3 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="building_03">
+      <static>true</static>
+      <pose>9.0 5.0 2.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>2.0 3.0 5.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>2.0 3.0 5.0</size></box></geometry>
+          <material><ambient>0.3 0.8 0.3 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="building_04">
+      <static>true</static>
+      <pose>-8.0 0.0 1.8 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>2.0 4.0 3.6</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>2.0 4.0 3.6</size></box></geometry>
+          <material><ambient>0.3 0.8 0.3 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ============================================ -->
+    <!-- Obstacle Cluster 4: Outer ring scatter        -->
+    <!-- ============================================ -->
+
+    <model name="scatter_01">
+      <static>true</static>
+      <pose>2.0 7.0 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.25</radius><length>3.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.25</radius><length>3.0</length></cylinder></geometry>
+          <material><ambient>0.9 0.7 0.2 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="scatter_02">
+      <static>true</static>
+      <pose>-4.0 7.0 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.25</radius><length>3.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.25</radius><length>3.0</length></cylinder></geometry>
+          <material><ambient>0.9 0.7 0.2 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="scatter_03">
+      <static>true</static>
+      <pose>2.0 -7.0 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.25</radius><length>3.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.25</radius><length>3.0</length></cylinder></geometry>
+          <material><ambient>0.9 0.7 0.2 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="scatter_04">
+      <static>true</static>
+      <pose>-4.0 -7.0 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.25</radius><length>3.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.25</radius><length>3.0</length></cylinder></geometry>
+          <material><ambient>0.9 0.7 0.2 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="scatter_05">
+      <static>true</static>
+      <pose>7.0 7.0 2.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.5 1.5 4.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.5 1.5 4.0</size></box></geometry>
+          <material><ambient>0.9 0.7 0.2 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="scatter_06">
+      <static>true</static>
+      <pose>-7.0 7.0 2.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.5 1.5 4.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.5 1.5 4.0</size></box></geometry>
+          <material><ambient>0.9 0.7 0.2 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="scatter_07">
+      <static>true</static>
+      <pose>7.0 -7.0 2.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.5 1.5 4.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.5 1.5 4.0</size></box></geometry>
+          <material><ambient>0.9 0.7 0.2 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="scatter_08">
+      <static>true</static>
+      <pose>-7.0 -7.0 2.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>1.5 1.5 4.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>1.5 1.5 4.0</size></box></geometry>
+          <material><ambient>0.9 0.7 0.2 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <!-- ============================================ -->
+    <!-- Obstacle Cluster 5: Far outer ring            -->
+    <!-- ============================================ -->
+
+    <model name="outer_01">
+      <static>true</static>
+      <pose>12.0 5.0 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.3</radius><length>3.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.3</radius><length>3.0</length></cylinder></geometry>
+          <material><ambient>0.5 0.5 0.5 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="outer_02">
+      <static>true</static>
+      <pose>12.0 -5.0 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.3</radius><length>3.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.3</radius><length>3.0</length></cylinder></geometry>
+          <material><ambient>0.5 0.5 0.5 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="outer_03">
+      <static>true</static>
+      <pose>-10.0 5.0 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.3</radius><length>3.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.3</radius><length>3.0</length></cylinder></geometry>
+          <material><ambient>0.5 0.5 0.5 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="outer_04">
+      <static>true</static>
+      <pose>-10.0 -5.0 1.5 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><cylinder><radius>0.3</radius><length>3.0</length></cylinder></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><cylinder><radius>0.3</radius><length>3.0</length></cylinder></geometry>
+          <material><ambient>0.5 0.5 0.5 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="outer_05">
+      <static>true</static>
+      <pose>0.0 10.0 2.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>4.0 1.0 4.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>4.0 1.0 4.0</size></box></geometry>
+          <material><ambient>0.5 0.5 0.5 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+    <model name="outer_06">
+      <static>true</static>
+      <pose>0.0 -10.0 2.0 0 0 0</pose>
+      <link name="link">
+        <collision name="collision">
+          <geometry><box><size>4.0 1.0 4.0</size></box></geometry>
+        </collision>
+        <visual name="visual">
+          <geometry><box><size>4.0 1.0 4.0</size></box></geometry>
+          <material><ambient>0.5 0.5 0.5 1.0</ambient></material>
+        </visual>
+      </link>
+    </model>
+
+  </world>
+</sdf>

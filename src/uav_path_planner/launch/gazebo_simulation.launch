@@ -1,0 +1,40 @@
+<launch>
+  <!-- Launch a full autonomous path planning simulation: Gazebo + PX4 + px4ctrl + planner -->
+  <arg name="gui" default="true"/>
+  <arg name="use_joy" default="false"/>
+  <!-- <arg name="world" default="$(find gazebo_ros)/worlds/empty.world"/> -->
+  <arg name="world" default="$(find uav_path_planner)/worlds/planning_easy.world"/>
+  <arg name="planner_config" default="$(find uav_path_planner)/config/planner_params.yaml"/>
+
+  <!-- 1. Gazebo + PX4 SITL + MAVROS -->
+  <include file="$(find uav_path_planner)/launch/px4_sitl_outdoor.launch">
+    <arg name="gui" value="$(arg gui)"/>
+    <arg name="world" value="$(arg world)"/>
+  </include>
+
+  <!-- 2. Joystick to RC input (optional) -->
+  <include file="$(find uav_path_planner)/launch/joy_rcin.launch" if="$(arg use_joy)"/>
+
+  <!-- 3. XTDrone communication bridge (delayed 5s) -->
+  <node pkg="px4ctrl" type="multirotor_communication.py" name="multirotor_comm"
+        output="screen" launch-prefix="bash -c 'sleep 5; exec $0 $@' "
+        args="iris 0"/>
+
+  <!-- 4. Gazebo ground truth to MAVROS vision (delayed 5s) -->
+  <node pkg="px4ctrl" type="get_local_pose.py" name="get_local_pose"
+        output="screen" launch-prefix="bash -c 'sleep 5; exec $0 $@' "
+        args="iris 1"/>
+
+  <!-- 5. px4ctrl flight controller (delayed 8s) -->
+  <include file="$(find px4ctrl)/launch/px4ctrl_standalone.launch"/>
+
+  <!-- 6. UAV Path Planner (delayed 15s, waits for px4ctrl+MAVROS) -->
+  <include file="$(find uav_path_planner)/launch/path_planner.launch">
+    <arg name="config_file" value="$(arg planner_config)"/>
+  </include>
+
+  <!-- 7. RViz visualization (delayed 10s) -->
+  <node pkg="rviz" type="rviz" name="planner_rviz"
+        args="-d $(find uav_path_planner)/rviz/planner.rviz"
+        launch-prefix="bash -c 'sleep 10; exec $0 $@' "/>
+</launch>
